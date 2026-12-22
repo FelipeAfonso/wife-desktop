@@ -34,4 +34,4 @@ autoload -Uz vcs_info
 precmd() { vcs_info }
 zstyle ':vcs_info:git:*' formats ' %F{magenta}%b%f'
 setopt PROMPT_SUBST
-PROMPT='%F{blue}%~%f${vcs_info_msg_0_} %F{green}❯%f '
+PROMPT='%B%F{green}%m%f%b %F{blue}%~%f${vcs_info_msg_0_} %F{green}❯%f '

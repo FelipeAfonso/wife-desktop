@@ -20,7 +20,10 @@ hl.config({
         vrr = 3,
     },
     render = {
-        direct_scanout = 2,
+        -- Preset has 2 (on for games). With PoE2 it sent Hyprland 0.57.2 into a
+        -- modeset on every frame ("Cannot commit when a page-flip is awaiting"
+        -- in `hyprctl rollinglog`), locking the game at 30 fps. 0 gives ~137.
+        direct_scanout = 0,
         -- Use the option below if you find games constantly black screening for a couple seconds whenever direct scanout enables/disables
         -- non_shader_cm = 0,
     },

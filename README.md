@@ -58,8 +58,9 @@ Each change is a few commented lines in `hypr/config/*.lua` or
   Alt+Tab cycles windows, Super+Tab is the window switcher, Super+V
   clipboard, Print screenshots, Super+L locks, Super+Return a terminal.
 - **Monitors pinned.** `variables.lua` names DP-1 (Dell) as `MONITOR1`, the
-  primary at 0x0, and DP-3 (LG) as `MONITOR2` at 2560x0; both 4K at 60 Hz,
-  scale 1.5. If the mouse crosses the wrong edge, swap the two names there.
+  primary at 0x0, and the LG as `MONITOR2` at 2560x0, matched by description
+  because its port name changes; both 4K at 60 Hz, scale 1.5.
+  If the mouse crosses the wrong edge, swap the two values there.
 - **Keyboard.** `us` + `alt-intl` in `inputs.lua`, matching what the
   installer set for the console.
 - **Gaming.** `general.allow_tearing` is on; windows tagged as games
@@ -164,7 +165,7 @@ Each change is a few commented lines in `hypr/config/*.lua` or
    (snippet above).
 
 5. Monitors: `hyprctl monitors` shows the names; `hypr/config/variables.lua`
-   expects DP-1 on the left and DP-3 on the right.
+   expects DP-1 on the left and matches the LG on the right by description.
 6. Wallpapers: copy a collection into `~/Imagens/wallpapers` (miskatonic's
    is at `~/media/wallpapers`). Super+W picks one.
 7. Sign-ins: `sudo tailscale up --ssh`, `gh auth login`, `claude`, `codex`,

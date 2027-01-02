@@ -7,3 +7,17 @@ hl.monitor({ output = MONITOR2, mode = "3840x2160@60", position = "2560x0", scal
 
 -- Anything else that gets plugged in (TV, test cable) goes to the right.
 hl.monitor({ output = "", mode = "preferred", position = "auto-right", scale = "auto" })
+
+-- X11 games (everything under Proton) can't see the layout above. They take
+-- the monitor on the first port as the main one and keep the mouse on it, so
+-- with the cables swapped PoE2 drew on the Dell but got no clicks. Name the
+-- primary for them. Changing it freezes a running game; repeating it is harmless.
+local function setX11Primary()
+    local m = hl.get_monitor(PRIMARY_MONITOR)
+    if m then
+        hl.exec_cmd("sh -c 'for i in 1 2 3 4 5; do xrandr --output " .. m.name .. " --primary && break; sleep 1; done'")
+    end
+end
+hl.on("hyprland.start", setX11Primary)
+hl.on("monitor.added", setX11Primary)
+hl.on("config.reloaded", setX11Primary)

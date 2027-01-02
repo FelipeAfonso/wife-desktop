@@ -62,6 +62,8 @@ Each change is a few commented lines in `hypr/config/*.lua` or
   primary at 0x0, and the LG as `MONITOR2` at 2560x0. Both are matched by
   description because port names change with the cables; 4K at 60 Hz, scale 1.5.
   If the mouse crosses the wrong edge, swap the two values there.
+  `monitors.lua` also runs `xrandr --primary` on the Dell at login, because
+  Proton games keep the mouse on whatever X11 calls the primary monitor.
 - **Keyboard.** `us` + `alt-intl` in `inputs.lua`, matching what the
   installer set for the console.
 - **Gaming.** `general.allow_tearing` is on; windows tagged as games

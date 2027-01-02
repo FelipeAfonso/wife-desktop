@@ -8,10 +8,10 @@ CALCULATOR   = "gnome-calculator"
 
 -- Monitors (names from `hyprctl monitors`). Both are 4K at 60 Hz, scale 1.5.
 -- MONITOR1 is the primary: workspace 1, the gaming workspace and launchers
--- land there. DP-1 is the Dell on the left. The LG on the right goes by its
--- description, because its port name has changed before (DP-3, then DP-2). If
--- the mouse crosses the wrong edge, swap the two values here and nothing else.
-MONITOR1 = "DP-1"
+-- land there. That's the Dell on the left, with the LG on the right. Both go
+-- by description, because port names change whenever the cables move. If the
+-- mouse crosses the wrong edge, swap the two values here and nothing else.
+MONITOR1 = "desc:Dell Inc. DELL P2723QE"
 MONITOR2 = "desc:LG Electronics LG HDR 4K"
 MONITOR3 = ""
 PRIMARY_MONITOR = MONITOR1
